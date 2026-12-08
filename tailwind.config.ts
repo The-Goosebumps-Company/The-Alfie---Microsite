@@ -13,7 +13,7 @@ export default {
         mint: "#9fd08b", // Alfie palette, light
         glow: "#006e37", // where the signature gradient meets Heineken green
         slate: "#3b4a46", // body text on ivory
-        star: "#e50000", // Heineken red: the star only
+        star: "#d10003", // The Alfie logo red (from the official logo files): the star only
         alert: "#FFB4AB", // error text on the green panel
       },
       fontFamily: {

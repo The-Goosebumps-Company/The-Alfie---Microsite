@@ -19,8 +19,10 @@ export const copy = {
   hero: {
     eyebrow: ["MELROSE ARCH · HIGH STREET", `OPENING ${config.openingMonth.toUpperCase()}`], // two lines
     headline: "Get on the bench.",
+    // Bridges Grid's wrap CTA ("Get Front-Row Access") to The Bench.
+    bridge: "Front-row seats start on The Bench",
     subhead:
-      "A seat at The Alfie won't come from a phone call. It starts on The Bench: join the reserves and wait for your call-up.",
+      "A seat at The Alfie won't come from a phone call. Join the reserves and wait for your call-up.",
   },
   form: {
     firstName: "First name",
@@ -87,7 +89,8 @@ export const copy = {
     tooMany: "Too many tries from this connection. Give it a few minutes.",
   },
   footer: {
-    partners: "In partnership with Heineken, Marble Hospitality and G&G The Goosebumps Company",
+    // Founding-partner endorsement line from the brand guardrails. Never type "by Heineken" as copy.
+    partners: "Brought to you by Heineken, Marble Hospitality Group and G&G The Goosebumps Company",
     responsible: "Enjoy Heineken Responsibly. Not for sale to persons under the age of 18.",
     privacy: "Privacy Policy",
     terms: "Terms",

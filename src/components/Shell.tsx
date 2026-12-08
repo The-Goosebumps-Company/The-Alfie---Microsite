@@ -4,31 +4,21 @@ import { config } from "@/config";
 import { copy } from "@/copy";
 import { asset } from "@/lib/staticDemo";
 
-// Confirmed partner lockup, shown under The Alfie: Heineken ★ × Marble Hospitality × G&G,
-// in forest green on the ivory page. Heights are tuned by eye so the three carry equal weight.
-const PARTNERS = [
-  { src: "/partners/heineken-green.png", alt: "Heineken", width: 751, height: 160, className: "h-[16px]" },
-  { src: "/partners/marble-green.png", alt: "Marble Hospitality", width: 620, height: 160, className: "h-[20px]" },
-  { src: "/partners/gg-green.png", alt: "G&G The Goosebumps Company", width: 493, height: 160, className: "h-[22px]" },
-];
-
-function Cross() {
+// Official founding-partner lock-up (Heineken ★ × Marble Hospitality Group × G&G), used as the
+// sign-off at the foot of every screen, per the brand guardrails: The Alfie is the hero, the
+// founding partners sign it off together. Use the supplied file as-is; never rebuild it.
+function FoundingPartners() {
   return (
-    <svg aria-hidden viewBox="0 0 10 10" className="h-[8px] w-[8px] shrink-0 text-forest/70">
-      <path d="M1 1l8 8M9 1L1 9" stroke="currentColor" strokeWidth="0.9" />
-    </svg>
-  );
-}
-
-function Partners() {
-  return (
-    <div aria-label={copy.footer.partners} role="group" className="mt-6 flex items-center justify-center gap-3.5">
-      {PARTNERS.map((p, i) => (
-        <span key={p.src} className="flex items-center gap-3.5">
-          {i > 0 && <Cross />}
-          <Image src={asset(p.src)} alt={p.alt} width={p.width} height={p.height} loading="eager" className={`w-auto ${p.className}`} />
-        </span>
-      ))}
+    <div className="mb-8">
+      <Image
+        src={asset("/brand/founding-partners-green.png")}
+        alt="Founding partners: Heineken, Marble Hospitality Group and G&G The Goosebumps Company"
+        width={1600}
+        height={130}
+        loading="eager"
+        className="mx-auto h-auto w-[300px] max-w-full"
+      />
+      <p className="mx-auto mt-3 max-w-[18rem] text-[11px] leading-snug text-forest/80">{copy.footer.partners}</p>
     </div>
   );
 }
@@ -36,6 +26,7 @@ function Partners() {
 export function Footer() {
   return (
     <footer className="mt-12 text-center font-body text-[12px] leading-relaxed text-slate">
+      <FoundingPartners />
       <p>{copy.footer.responsible}</p>
       <p className="mt-2">
         <Link href={config.privacyUrl} className="underline decoration-forest/30 underline-offset-4 hover:text-forest">
@@ -50,20 +41,18 @@ export function Footer() {
   );
 }
 
-// The brand introduction on every screen: The Alfie lockup with the partners beneath it.
-export function Logo({ className = "w-[118px]" }: { className?: string }) {
+// The brand introduction on every screen: the standalone The Alfie identity (ALSH stacked).
+// Sized so "A LUXURY SPORTING HOUSE" stays legible on a phone.
+export function Logo({ className = "w-[184px]" }: { className?: string }) {
   return (
-    <div>
-      <Image
-        src={asset("/alfie-lockup-green.png")}
-        alt="The Alfie"
-        width={704}
-        height={520}
-        priority
-        className={`mx-auto h-auto ${className}`}
-      />
-      <Partners />
-    </div>
+    <Image
+      src={asset("/brand/alfie-alsh-stacked-green.svg")}
+      alt="The Alfie, A Luxury Sporting House"
+      width={1576}
+      height={1382}
+      priority
+      className={`mx-auto h-auto ${className}`}
+    />
   );
 }
 
