@@ -16,13 +16,11 @@ export const copy = {
     invalid: "Enter a real date of birth.",
     underage: "Sorry, you need to be 18 or older to visit this site.",
   },
+  // Kept to two things: where and when, then the one line that matters.
   hero: {
-    eyebrow: ["MELROSE ARCH · HIGH STREET", `OPENING ${config.openingMonth.toUpperCase()}`], // two lines
-    headline: "Get on the bench.",
+    eyebrow: `MELROSE ARCH · OPENING ${config.opening}`,
     // Bridges Grid's wrap CTA ("Get Front-Row Access") to The Bench.
-    bridge: "Front-row seats start on The Bench",
-    subhead:
-      "A seat at The Alfie won't come from a phone call. Join the reserves and wait for your call-up.",
+    headline: ["Front-row seats", "start on The Bench."], // always two lines
   },
   form: {
     firstName: "First name",
@@ -33,30 +31,38 @@ export const copy = {
     mobilePlaceholder: "082 123 4567",
     countryCode: "Country code",
     sports: "Sports you follow",
-    sportsHint: "Pick as many as you like.",
     sportsOther: "Other",
     sportsOtherLabel: "Which other sports?",
     sportsOtherPlaceholder: "e.g. Padel, Boxing",
-    fanType: "What kind of fan are you? (optional)",
-    emailOptIn: "Keep me in the game: email me Alfie news, invites and first access to bookings.",
-    whatsappOptIn: "WhatsApp me updates too.",
-    privacyBefore: "By joining you confirm you're 18+ and agree to our ",
+    fanOptional: "Optional",
+    // POPIA: marketing consent is optional, unticked and per channel; the privacy agreement is
+    // separate and required. Bump consentTextVersion in config.ts if any of this changes.
+    updatesHeading: "Keep me in the game",
+    updatesBody: "Send me Alfie news, updates and first access to bookings by:",
+    emailOptIn: "Email",
+    smsOptIn: "SMS",
+    updatesNote: "Optional. Unsubscribe any time.",
+    privacyBefore: `I agree that ${config.responsibleParty} may use my details to manage my place on The Bench, as set out in the `,
     privacyLink: "Privacy Policy",
-    privacyAnd: " and ",
+    privacyAfter: ".",
+    popia: "We keep your details safe under POPIA and never sell them. You can ask to see, correct or delete them at any time.",
+    termsBefore: "Joining confirms you're 18 or older and accept the ",
     termsLink: "Terms",
-    privacyAfter: ". Opt out any time.",
+    termsAfter: ".",
     button: "Join the bench",
     loading: "Warming up…",
   },
-  // Titles from the brand deck's target audience page; lines rewritten for guests.
+  // The deck's four audiences in everyday words, so anyone can pick one in a second.
+  // Deck names: passionate = The Passionate Fan, connoisseur = The Connoisseur,
+  // social = The Social Architect, uninitiated = The Uninitiated Luxury Guest.
   fanSection: {
-    heading: "The elevated sports fan",
+    heading: "What kind of fan are you?",
   },
   fanTypes: {
-    connoisseur: { title: "The Connoisseur", line: "A business dinner and a match night, equally." },
-    passionate: { title: "The Passionate Fan", line: "Knows every stat and every vintage." },
-    social: { title: "The Social Architect", line: "Organises the group, arrival to last orders." },
-    uninitiated: { title: "The Uninitiated Luxury Guest", line: "Here for the table. Staying for the energy." },
+    passionate: { title: "The Die-Hard", line: "I never miss a match." },
+    connoisseur: { title: "The Good-Life Fan", line: "Great game, great food, great wine." },
+    social: { title: "The Organiser", line: "I get the crew together and plan the night." },
+    uninitiated: { title: "Here for the Vibe", line: "Not big on sport, big on a good night out." },
   },
   // The Bench is the waitlist for booking The Alfie once it's open. Nothing here may read as a
   // ticket or a promise of a booking.
@@ -84,6 +90,8 @@ export const copy = {
     suggestion: (s: string) => `Did you mean ${s}?`,
     mobile: "Check your number, e.g. 082 123 4567.",
     name: "Use letters only, please.",
+    smsMobile: "Add your mobile number above to get SMS updates.",
+    consent: "Please tick this to join The Bench.",
     already: "You're already on the bench. We'll be in touch.",
     server: "Something went wrong on our side. Please try again.",
     tooMany: "Too many tries from this connection. Give it a few minutes.",

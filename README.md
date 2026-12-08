@@ -21,7 +21,7 @@ Open http://localhost:3000/bench?src=hoarding. Without Supabase keys, sign-ups s
 | What | Where |
 |---|---|
 | All wording | `src/copy.ts` |
-| Settings (opening month, handle, policy URLs, consent version, rate limit) | `src/config.ts` |
+| Settings (opening year, handle, policy URLs, consent version, rate limit) | `src/config.ts` |
 | Fonts (Google stand-ins for Grid's) | `src/fonts/index.ts`, files in `src/fonts/web` |
 | Server rules (age re-check, validation, honeypot, rate limit) | `src/app/api/register/route.ts` |
 | Database schema | `supabase/migrations/0001_registrations.sql` |

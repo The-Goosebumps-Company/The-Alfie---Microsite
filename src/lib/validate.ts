@@ -12,11 +12,13 @@ export type FormInput = {
   sports: string[];
   fanType: string | null;
   emailOptIn: boolean;
-  whatsappOptIn: boolean;
+  smsOptIn: boolean;
+  /** POPIA: agreement to the privacy notice for running The Bench. Required. */
+  privacyAccepted: boolean;
 };
 
-export type FieldKey = "firstName" | "surname" | "email" | "mobile";
-export type FieldError = "required" | "email" | "mobile" | "name";
+export type FieldKey = "firstName" | "surname" | "email" | "mobile" | "smsOptIn" | "privacyAccepted";
+export type FieldError = "required" | "email" | "mobile" | "name" | "smsMobile" | "consent";
 export type Errors = Partial<Record<FieldKey, FieldError>>;
 
 export type CleanForm = {
@@ -27,7 +29,7 @@ export type CleanForm = {
   sports: string[];
   fanType: FanType | null;
   emailOptIn: boolean;
-  whatsappOptIn: boolean;
+  smsOptIn: boolean;
 };
 
 const NAME = /^[\p{L}\p{M}][\p{L}\p{M}' .\-’]{0,59}$/u;
@@ -62,6 +64,12 @@ export function validateForm(input: Partial<FormInput>): { errors: Errors; data?
   const sports = cleanSports(Array.isArray(input.sports) ? input.sports : []).slice(0, MAX_SPORTS);
   const fanType = FAN_TYPES.find((f) => f === input.fanType) ?? null;
 
+  // SMS updates need a number to send to.
+  const smsOptIn = input.smsOptIn === true;
+  if (smsOptIn && !rawMobile) errors.smsOptIn = "smsMobile";
+  // POPIA: nobody joins without agreeing to how their details are used.
+  if (input.privacyAccepted !== true) errors.privacyAccepted = "consent";
+
   if (Object.keys(errors).length) return { errors };
   return {
     errors,
@@ -73,7 +81,7 @@ export function validateForm(input: Partial<FormInput>): { errors: Errors; data?
       sports,
       fanType,
       emailOptIn: input.emailOptIn === true,
-      whatsappOptIn: input.whatsappOptIn === true && mobile !== null,
+      smsOptIn: smsOptIn && mobile !== null,
     },
   };
 }

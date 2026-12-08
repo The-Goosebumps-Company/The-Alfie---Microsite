@@ -14,7 +14,9 @@ create table public.registrations (
   sports text[] not null default '{}',
   fan_type public.fan_type,
   email_opt_in boolean not null default false,
-  whatsapp_opt_in boolean not null default false,
+  -- POPIA direct-marketing consent, per channel. Never pre-ticked; consent_text_version records
+  -- the exact wording agreed to and consent_at when.
+  sms_opt_in boolean not null default false,
   consent_text_version text not null,
   consent_at timestamptz not null default now(),
   source text not null default 'direct',

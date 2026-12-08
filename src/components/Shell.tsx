@@ -11,29 +11,29 @@ function FoundingPartners() {
   return (
     <div className="mb-8">
       <Image
-        src={asset("/brand/founding-partners-green.png")}
+        src={asset("/brand/founding-partners-white.png")}
         alt="Founding partners: Heineken, Marble Hospitality Group and G&G The Goosebumps Company"
         width={1600}
         height={130}
         loading="eager"
         className="mx-auto h-auto w-[300px] max-w-full"
       />
-      <p className="mx-auto mt-3 max-w-[18rem] text-[11px] leading-snug text-forest/80">{copy.footer.partners}</p>
+      <p className="mx-auto mt-3 max-w-[18rem] text-[11px] leading-snug text-white/70">{copy.footer.partners}</p>
     </div>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="mt-12 text-center font-body text-[12px] leading-relaxed text-slate">
+    <footer className="mt-12 text-center font-body text-[12px] leading-relaxed text-white/75">
       <FoundingPartners />
       <p>{copy.footer.responsible}</p>
       <p className="mt-2">
-        <Link href={config.privacyUrl} className="underline decoration-forest/30 underline-offset-4 hover:text-forest">
+        <Link href={config.privacyUrl} className="underline decoration-white/30 underline-offset-4 hover:text-white">
           {copy.footer.privacy}
         </Link>
-        <span className="mx-2 text-forest/40">·</span>
-        <Link href={config.termsUrl} className="underline decoration-forest/30 underline-offset-4 hover:text-forest">
+        <span className="mx-2 text-white/40">·</span>
+        <Link href={config.termsUrl} className="underline decoration-white/30 underline-offset-4 hover:text-white">
           {copy.footer.terms}
         </Link>
       </p>
@@ -46,7 +46,7 @@ export function Footer() {
 export function Logo({ className = "w-[184px]" }: { className?: string }) {
   return (
     <Image
-      src={asset("/brand/alfie-alsh-stacked-green.svg")}
+      src={asset("/brand/alfie-alsh-stacked-white.svg")}
       alt="The Alfie, A Luxury Sporting House"
       width={1576}
       height={1382}
@@ -58,7 +58,7 @@ export function Logo({ className = "w-[184px]" }: { className?: string }) {
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh bg-ivory">
+    <div className="min-h-dvh">
       <div className="mx-auto flex min-h-dvh max-w-[30rem] flex-col px-5 pb-8 pt-8">
         <main className="flex flex-1 flex-col">{children}</main>
         <Footer />

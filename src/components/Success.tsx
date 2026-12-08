@@ -11,7 +11,7 @@ export type Reserve = { number: string; firstName: string };
 
 function Star() {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-star">
+    <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-white">
       <path fill="currentColor" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z" />
     </svg>
   );
@@ -22,9 +22,9 @@ export function Success({ reserve, existing }: { reserve: Reserve; existing: boo
   return (
     <section className="text-center" aria-live="polite">
       <Logo />
-      {existing && <p className="eyebrow mt-10 text-emerald">{copy.errors.already}</p>}
-      <h1 className={`script-heading ${existing ? "mt-4" : "mt-10"} text-[54px] text-forest`}>{s.heading(reserve.firstName)}</h1>
-      <p className="mx-auto mt-4 max-w-[21rem] text-[17px] leading-relaxed text-slate">{s.body}</p>
+      {existing && <p className="eyebrow mt-10 text-mint">{copy.errors.already}</p>}
+      <h1 className={`script-heading ${existing ? "mt-4" : "mt-10"} `}>{s.heading(reserve.firstName)}</h1>
+      <p className="mx-auto mt-4 max-w-[21rem] text-[17px] leading-relaxed text-white/75">{s.body}</p>
 
       <div className="panel rise-in mt-9 px-6 pb-7 pt-8 text-left">
         <div className="text-center">
@@ -35,7 +35,7 @@ export function Success({ reserve, existing }: { reserve: Reserve; existing: boo
 
         <div aria-hidden className="my-7 h-px bg-white/15" />
 
-        <h2 className="script-heading text-[34px]">{s.nextHeading}</h2>
+        <h2 className="script-heading">{s.nextHeading}</h2>
         <ol className="mt-4 grid gap-4">
           {s.steps.map((step, i) => (
             <li key={step.title} className="flex gap-3">
@@ -53,7 +53,7 @@ export function Success({ reserve, existing }: { reserve: Reserve; existing: boo
         <p className="mt-7 border-t border-white/15 pt-5 text-center text-[13px] leading-relaxed text-white/60">{s.disclaimer}</p>
       </div>
 
-      <a href={config.socialUrl} className="eyebrow mt-6 inline-flex min-h-12 items-center text-emerald underline-offset-4 hover:underline">
+      <a href={config.socialUrl} className="eyebrow mt-6 inline-flex min-h-12 items-center text-mint underline-offset-4 hover:underline">
         {s.follow}
       </a>
 
@@ -62,7 +62,7 @@ export function Success({ reserve, existing }: { reserve: Reserve; existing: boo
         <button
           type="button"
           onClick={backToKickOff}
-          className="inline-flex min-h-11 items-center gap-2 text-[12px] text-slate underline-offset-4 hover:text-forest hover:underline"
+          className="inline-flex min-h-11 items-center gap-2 text-[12px] text-white/75 underline-offset-4 hover:text-white hover:underline"
         >
           <Star />
           {s.restart}

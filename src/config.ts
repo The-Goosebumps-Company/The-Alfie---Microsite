@@ -1,6 +1,7 @@
 // Every setting that may change before launch lives here.
 export const config = {
-  openingMonth: "May 2027",
+  // No confirmed month yet: show the year only.
+  opening: "2027",
   socialHandle: "@thealfie", // TBC
   socialUrl: "https://instagram.com/thealfie", // TBC
   siteUrl: "https://thealfie.co.za",
@@ -8,7 +9,11 @@ export const config = {
   termsUrl: "/terms", // placeholder page
   competitionTermsUrl: "/terms#call-ups", // placeholder; needed if The Bench becomes a draw
   // Bump this whenever the opt-in or privacy wording in copy.ts changes.
-  consentTextVersion: "2026-11-06.v1",
+  consentTextVersion: "2026-12-08.v2",
+  // POPIA "responsible party": who decides how Bench data is used. TBC between Marble, G&G
+  // and Heineken; shown in the consent line and the privacy policy.
+  responsibleParty: "The Alfie",
+  privacyEmail: "privacy@thealfie.co.za", // TBC: the Information Officer's address
   minimumAge: 18,
   ageCookieDays: 30,
   // Per IP. Street scans share mobile-network IPs, so keep this generous.
@@ -27,8 +32,9 @@ export const SPORT_ALIASES: Record<string, string> = {
 export const MAX_SPORTS = 12;
 export const MAX_SPORT_LENGTH = 30;
 
-// The four audiences from Grid's brand deck ("The elevated sports fan").
-export const FAN_TYPES = ["connoisseur", "passionate", "social", "uninitiated"] as const;
+// The four audiences from Grid's brand deck. The keys are what's saved (they match the database
+// enum); guests see the plain-language names in copy.ts. Array order is the order on screen.
+export const FAN_TYPES = ["passionate", "connoisseur", "social", "uninitiated"] as const;
 export type FanType = (typeof FAN_TYPES)[number];
 
 export const COUNTRY_CODES = [

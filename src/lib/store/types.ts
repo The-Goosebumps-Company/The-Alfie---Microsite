@@ -9,7 +9,7 @@ export type NewRegistration = {
   sports: string[];
   fanType: FanType | null;
   emailOptIn: boolean;
-  whatsappOptIn: boolean;
+  smsOptIn: boolean;
   consentTextVersion: string;
   consentAt: string;
   source: string;

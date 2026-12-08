@@ -2,9 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The page itself is Alfie green, as on the brand guardrails: darkest green (#031c1f) at the
+   foot, logo green (#003a2a) above, with the soft Heineken-green glow in the top-right corner.
+   The white-star logo needs this dark ground. */
+html {
+  background: #031c1f;
+}
 body {
-  background: #f6f4ee;
-  color: #031c1f;
+  min-height: 100dvh;
+  background-color: #031c1f;
+  background-image:
+    radial-gradient(130% 55% at 100% 0%, rgba(0, 140, 60, 0.55) 0%, rgba(0, 120, 56, 0.2) 45%, rgba(0, 110, 55, 0) 75%),
+    linear-gradient(180deg, #003a2a 0%, #02281f 55%, #031c1f 100%);
+  background-repeat: no-repeat;
+  color: #ffffff;
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -16,15 +27,13 @@ body {
     @apply font-body text-[11px] font-medium uppercase tracking-[0.26em];
   }
 
-  /* The green block: Grid's brand-deck gradient. A diagonal from the darkest Alfie green
-     (#031c1f, bottom-left) to Alfie emerald (#005a42, top-right), with the deck's soft
-     Heineken-green glow in the top-right corner. Measured from the deck's slides. */
+  /* The form block on the green page: a quiet glass card with a hairline edge, so the fields
+     read as one group without a second green fighting the page. */
   .panel {
     @apply relative overflow-hidden rounded-[22px] text-white;
-    background:
-      radial-gradient(circle 240px at 100% 0%, rgba(0, 130, 50, 0.75) 0%, rgba(0, 120, 56, 0.32) 45%, rgba(0, 110, 55, 0) 100%),
-      linear-gradient(45deg, #031c1f 0%, #005a42 100%);
-    box-shadow: 0 30px 60px -28px rgba(3, 28, 31, 0.55);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
   }
 
   .field-label {
@@ -42,8 +51,11 @@ body {
     @apply flex h-14 w-full items-center justify-center rounded-full bg-ivory font-body text-[14px] font-medium uppercase tracking-[0.24em] text-forest transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest disabled:opacity-70;
   }
 
+  /* Every heading on the site: one font, one size, one green. Balanced so a heading that
+     wraps never leaves a single word on its own line. */
   .script-heading {
-    @apply font-script font-normal leading-[1.05];
+    @apply font-script text-[36px] font-normal leading-[1.1] text-mint;
+    text-wrap: balance;
   }
 }
 

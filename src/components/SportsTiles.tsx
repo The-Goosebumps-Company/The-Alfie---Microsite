@@ -63,8 +63,7 @@ export function SportsTiles({ value, onChange }: { value: string[]; onChange: (n
   return (
     <fieldset>
       <legend className="w-full">
-        <span className="field-label mb-1">{copy.form.sports}</span>
-        <span className="mb-3 block text-[13px] text-white/60">{copy.form.sportsHint}</span>
+        <span className="field-label mb-3">{copy.form.sports}</span>
       </legend>
 
       <div className="grid grid-cols-3 gap-2">

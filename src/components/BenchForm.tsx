@@ -12,7 +12,7 @@ import { Hero } from "./Hero";
 import { SportsTiles } from "./SportsTiles";
 import { Success, type Reserve } from "./Success";
 
-const ORDER: FieldKey[] = ["firstName", "surname", "email", "mobile"];
+const ORDER: FieldKey[] = ["firstName", "surname", "email", "mobile", "smsOptIn", "privacyAccepted"];
 
 function Label({ htmlFor, children }: { htmlFor?: string; children: React.ReactNode }) {
   return (
@@ -21,6 +21,9 @@ function Label({ htmlFor, children }: { htmlFor?: string; children: React.ReactN
     </label>
   );
 }
+
+const CHECK =
+  "check mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded-[6px] border border-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/60 aria-[invalid=true]:border-alert";
 
 function ErrorText({ id, error }: { id: string; error?: string | null }) {
   return (
@@ -41,7 +44,8 @@ export function BenchForm({ src, box }: { src: string; box: string | null }) {
     sports: [],
     fanType: null,
     emailOptIn: false,
-    whatsappOptIn: false,
+    smsOptIn: false,
+    privacyAccepted: false,
   });
   const [errors, setErrors] = useState<Errors>({});
   const [suggestion, setSuggestion] = useState<string | null>(null);
@@ -55,12 +59,10 @@ export function BenchForm({ src, box }: { src: string; box: string | null }) {
   if (result) return <Success reserve={result.reserve} existing={result.existing} />;
 
   const set = <K extends keyof FormInput>(key: K, value: FormInput[K]) => {
-    setV((prev) => {
-      const next = { ...prev, [key]: value };
-      if (key === "mobile" && !String(value).trim()) next.whatsappOptIn = false;
-      return next;
-    });
+    setV((prev) => ({ ...prev, [key]: value }));
     if (key in errors) setErrors((e) => ({ ...e, [key]: undefined }));
+    // Typing a number fixes "SMS needs a number".
+    if (key === "mobile" && errors.smsOptIn) setErrors((e) => ({ ...e, smsOptIn: undefined }));
     if (key === "email") setNotice(null);
   };
 
@@ -107,8 +109,6 @@ export function BenchForm({ src, box }: { src: string; box: string | null }) {
       setBusy(false);
     }
   }
-
-  const hasMobile = v.mobile.trim().length > 0;
 
   return (
     <>
@@ -167,12 +167,10 @@ export function BenchForm({ src, box }: { src: string; box: string | null }) {
 
           <SportsTiles value={v.sports} onChange={(next) => set("sports", next)} />
 
-          {/* Laid out like the deck's "The elevated sports fan" page. */}
           <fieldset>
-            {/* A legend must be the fieldset's first child, so the script heading lives inside it. */}
-            <legend className="w-full">
-              <span aria-hidden className="script-heading mb-1 block text-[34px] text-white">{copy.fanSection.heading}</span>
-              <span className="field-label">{copy.form.fanType}</span>
+            <legend className="mb-4 w-full text-center">
+              <span className="script-heading block">{copy.fanSection.heading}</span>
+              <span className="mt-1 block text-[13px] text-white/55">{copy.form.fanOptional}</span>
             </legend>
             <div className="grid gap-2">
               {FAN_TYPES.map((f: FanType, i) => {
@@ -197,33 +195,51 @@ export function BenchForm({ src, box }: { src: string; box: string | null }) {
             </div>
           </fieldset>
 
-          <div className="grid gap-1">
-            <label className="flex min-h-12 cursor-pointer items-start gap-3 py-1">
-              <input type="checkbox" checked={v.emailOptIn} onChange={(e) => set("emailOptIn", e.target.checked)}
-                className="check mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded-[6px] border border-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/60" />
-              <span className="text-[15px] leading-snug text-white/90">{copy.form.emailOptIn}</span>
-            </label>
-            {hasMobile && (
-              <label className="flex min-h-12 cursor-pointer items-start gap-3 py-1">
-                <input type="checkbox" checked={v.whatsappOptIn} onChange={(e) => set("whatsappOptIn", e.target.checked)}
-                  className="check mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded-[6px] border border-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/60" />
-                <span className="text-[15px] leading-snug text-white/90">{copy.form.whatsappOptIn}</span>
+          {/* Marketing consent (POPIA s69): optional, unticked, one box per channel. */}
+          <fieldset>
+            <legend className="field-label mb-1">{copy.form.updatesHeading}</legend>
+            <p className="text-[14px] leading-snug text-white/75">{copy.form.updatesBody}</p>
+            <div className="mt-2 flex gap-6">
+              <label className="flex min-h-12 cursor-pointer items-center gap-3">
+                <input type="checkbox" name="emailOptIn" checked={v.emailOptIn}
+                  onChange={(e) => set("emailOptIn", e.target.checked)} className={CHECK} />
+                <span className="text-[15px] text-white">{copy.form.emailOptIn}</span>
               </label>
-            )}
-          </div>
+              <label className="flex min-h-12 cursor-pointer items-center gap-3">
+                <input type="checkbox" name="smsOptIn" checked={v.smsOptIn}
+                  onChange={(e) => set("smsOptIn", e.target.checked)} aria-invalid={!!errors.smsOptIn}
+                  aria-describedby="smsOptIn-error" className={CHECK} />
+                <span className="text-[15px] text-white">{copy.form.smsOptIn}</span>
+              </label>
+            </div>
+            <ErrorText id="smsOptIn-error" error={message("smsOptIn")} />
+            <p className="mt-1 text-[12px] text-white/55">{copy.form.updatesNote}</p>
+          </fieldset>
 
           {/* Honeypot: hidden from people and screen readers. */}
           <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
             <label>Website<input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" /></label>
           </div>
 
-          <p className="text-[13px] leading-relaxed text-white/70">
-            {copy.form.privacyBefore}
-            <Link href={config.privacyUrl} className="text-white underline decoration-mint/60 underline-offset-2">{copy.form.privacyLink}</Link>
-            {copy.form.privacyAnd}
-            <Link href={config.termsUrl} className="text-white underline decoration-mint/60 underline-offset-2">{copy.form.termsLink}</Link>
-            {copy.form.privacyAfter}
-          </p>
+          {/* Processing consent (POPIA): required, and kept separate from marketing. */}
+          <div className="border-t border-white/15 pt-5">
+            <label className="flex cursor-pointer items-start gap-3">
+              <input type="checkbox" name="privacyAccepted" checked={v.privacyAccepted}
+                onChange={(e) => set("privacyAccepted", e.target.checked)} aria-invalid={!!errors.privacyAccepted}
+                aria-describedby="privacyAccepted-error" className={CHECK} />
+              <span className="text-[14px] leading-snug text-white/90">
+                {copy.form.privacyBefore}
+                <Link href={config.privacyUrl} className="text-white underline decoration-mint/60 underline-offset-2">{copy.form.privacyLink}</Link>
+                {copy.form.privacyAfter}
+              </span>
+            </label>
+            <ErrorText id="privacyAccepted-error" error={message("privacyAccepted")} />
+            <p className="mt-4 text-[12px] leading-relaxed text-white/60">
+              {copy.form.popia} {copy.form.termsBefore}
+              <Link href={config.termsUrl} className="text-white/85 underline decoration-mint/60 underline-offset-2">{copy.form.termsLink}</Link>
+              {copy.form.termsAfter}
+            </p>
+          </div>
 
           {serverError && <p role="alert" className="text-[14px] text-alert">{serverError}</p>}
 

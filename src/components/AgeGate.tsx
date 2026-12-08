@@ -75,7 +75,7 @@ export function AgeGate({ onPassed }: { onPassed?: () => void }) {
     <div className="flex flex-1 flex-col justify-center">
       <Logo />
       <form onSubmit={submit} noValidate className="panel mt-10 px-6 pb-8 pt-10 text-center">
-        <h1 className="script-heading text-[50px]">{copy.ageGate.heading}</h1>
+        <h1 className="script-heading">{copy.ageGate.heading}</h1>
         <p className="mx-auto mt-3 max-w-[18rem] text-[16px] leading-relaxed text-white/80">{copy.ageGate.body}</p>
 
         <fieldset className="mt-8">

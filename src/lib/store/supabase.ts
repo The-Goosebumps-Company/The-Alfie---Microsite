@@ -13,7 +13,7 @@ type Row = {
   sports: string[];
   fan_type: Registration["fanType"];
   email_opt_in: boolean;
-  whatsapp_opt_in: boolean;
+  sms_opt_in: boolean;
   consent_text_version: string;
   consent_at: string;
   source: string;
@@ -33,7 +33,7 @@ const fromRow = (r: Row): Registration => ({
   sports: r.sports,
   fanType: r.fan_type,
   emailOptIn: r.email_opt_in,
-  whatsappOptIn: r.whatsapp_opt_in,
+  smsOptIn: r.sms_opt_in,
   consentTextVersion: r.consent_text_version,
   consentAt: r.consent_at,
   source: r.source,
@@ -63,7 +63,7 @@ export const supabaseStore: RegistrationStore = {
         sports: reg.sports,
         fan_type: reg.fanType,
         email_opt_in: reg.emailOptIn,
-        whatsapp_opt_in: reg.whatsappOptIn,
+        sms_opt_in: reg.smsOptIn,
         consent_text_version: reg.consentTextVersion,
         consent_at: reg.consentAt,
         source: reg.source,
