@@ -38,7 +38,7 @@ export const copy = {
     // POPIA: marketing consent is optional, unticked and per channel; the privacy agreement is
     // separate and required. Bump consentTextVersion in config.ts if any of this changes.
     updatesHeading: "Keep me in the game",
-    updatesBody: "Send me Alfie news, updates and first access to bookings by:",
+    updatesBody: "Send me news, updates and first access to bookings from The Alfie via:",
     emailOptIn: "Email",
     smsOptIn: "SMS",
     updatesNote: "Optional. Unsubscribe any time.",
@@ -61,7 +61,7 @@ export const copy = {
   fanTypes: {
     passionate: { title: "The Die-Hard", line: "I never miss a match." },
     connoisseur: { title: "The Good-Life Fan", line: "Great game, great food, great wine." },
-    social: { title: "The Organiser", line: "I get the crew together and plan the night." },
+    social: { title: "The Organiser", line: "I get the team together and plan the night." },
     uninitiated: { title: "Here for the Vibe", line: "Not big on sport, big on a good night out." },
   },
   // The Bench is the waitlist for booking The Alfie once it's open. Nothing here may read as a

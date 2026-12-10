@@ -2,14 +2,14 @@
 export const config = {
   // No confirmed month yet: show the year only.
   opening: "2027",
-  socialHandle: "@thealfie", // TBC
-  socialUrl: "https://instagram.com/thealfie", // TBC
+  socialHandle: "@the_alfie_sa", // official Instagram (confirmed 2026-12-10)
+  socialUrl: "https://www.instagram.com/the_alfie_sa/",
   siteUrl: "https://thealfie.co.za",
   privacyUrl: "/privacy", // placeholder page
   termsUrl: "/terms", // placeholder page
   competitionTermsUrl: "/terms#call-ups", // placeholder; needed if The Bench becomes a draw
   // Bump this whenever the opt-in or privacy wording in copy.ts changes.
-  consentTextVersion: "2026-12-08.v2",
+  consentTextVersion: "2026-12-10.v3",
   // POPIA "responsible party": who decides how Bench data is used. TBC between Marble, G&G
   // and Heineken; shown in the consent line and the privacy policy.
   responsibleParty: "The Alfie",
