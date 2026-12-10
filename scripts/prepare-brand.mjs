@@ -7,6 +7,8 @@
 //   and clear-space margin removed (spacing is handled in CSS instead).
 // - public/brand/founding-partners-white.png  : the official founding-partner lock-up in white,
 //   untouched apart from trimming and resizing. Never rebuild this from separate partner logos.
+// - public/brand/alfie-social-icon.png        : round profile icon (white TA monogram on an
+//   Alfie-green disc) for the Instagram "follow" card.
 // - src/app/icon.png, src/app/apple-icon.png  : the white TA monogram on Alfie green.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -38,8 +40,16 @@ const partners = await sharp(path.join(LOGOS, SRC.partners)).trim().resize({ wid
 writeFileSync("public/brand/founding-partners-white.png", partners.data);
 console.log("partners", partners.info.width, partners.info.height);
 
-// 3. Favicon / home-screen icon.
+// 3. Round social icon: the TA monogram on a green disc, like a profile picture.
 const mono = Buffer.from(stripSvg(SRC.monogram, 141.73));
+{
+  const size = 240;
+  const glyph = await sharp(mono, { density: 600 }).resize(Math.round(size * 0.56), Math.round(size * 0.56), { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  const disc = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${GREEN}"/></svg>`);
+  await sharp(disc).composite([{ input: glyph, gravity: "centre" }]).png().toFile("public/brand/alfie-social-icon.png");
+}
+
+// 4. Favicon / home-screen icon.
 for (const [file, size] of [["src/app/icon.png", 512], ["src/app/apple-icon.png", 180]]) {
   const inner = Math.round(size * 0.7);
   const glyph = await sharp(mono, { density: 600 }).resize(inner, inner, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();

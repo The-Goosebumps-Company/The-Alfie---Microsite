@@ -7,18 +7,18 @@ import { asset } from "@/lib/staticDemo";
 // Official founding-partner lock-up (Heineken ★ × Marble Hospitality Group × G&G), used as the
 // sign-off at the foot of every screen, per the brand guardrails: The Alfie is the hero, the
 // founding partners sign it off together. Use the supplied file as-is; never rebuild it.
+// The lock-up stands on its own; the endorsement line is kept as its alt text for screen readers.
 function FoundingPartners() {
   return (
     <div className="mb-8">
       <Image
         src={asset("/brand/founding-partners-white.png")}
-        alt="Founding partners: Heineken, Marble Hospitality Group and G&G The Goosebumps Company"
+        alt={copy.footer.partners}
         width={1600}
         height={130}
         loading="eager"
         className="mx-auto h-auto w-[300px] max-w-full"
       />
-      <p className="mx-auto mt-3 max-w-[18rem] text-[11px] leading-snug text-white/70">{copy.footer.partners}</p>
     </div>
   );
 }

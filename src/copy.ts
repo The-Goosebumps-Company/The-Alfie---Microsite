@@ -81,7 +81,9 @@ export const copy = {
       { title: "Book your seat", line: "Your invitation is how you book. This page isn’t a booking." },
     ],
     disclaimer: "Joining The Bench doesn’t guarantee a booking. Call-ups are made by The Alfie.",
-    follow: `Follow ${config.socialHandle}`,
+    // Instagram card: our handle next to the plain Instagram glyph (Meta allows the glyph, unaltered
+    // and in one colour, to link to an account; never put our logo inside it).
+    follow: { handle: config.socialHandle, line: "Follow us on Instagram" },
     restart: "Back to Kick-Off",
   },
   errors: {

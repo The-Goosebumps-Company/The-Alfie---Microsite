@@ -5,7 +5,20 @@
 import { config } from "@/config";
 import { copy } from "@/copy";
 import { backToKickOff } from "@/lib/client/api";
+import { asset } from "@/lib/staticDemo";
 import { Logo } from "./Shell";
+
+// The Instagram glyph, drawn to Meta's shape in a single colour (white). Not to be altered,
+// recoloured into a gradient, or combined with our own logo.
+function InstagramGlyph() {
+  return (
+    <svg aria-label="Instagram" role="img" viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-white" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="3" width="18" height="18" rx="5.2" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 export type Reserve = { number: string; firstName: string };
 
@@ -53,8 +66,19 @@ export function Success({ reserve, existing }: { reserve: Reserve; existing: boo
         <p className="mt-7 border-t border-white/15 pt-5 text-center text-[13px] leading-relaxed text-white/60">{s.disclaimer}</p>
       </div>
 
-      <a href={config.socialUrl} className="eyebrow mt-6 inline-flex min-h-12 items-center text-mint underline-offset-4 hover:underline">
-        {s.follow}
+      <a
+        href={config.socialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="panel mt-6 flex items-center gap-4 px-4 py-3.5 text-left transition hover:border-white/30"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/brand/alfie-social-icon.png")} alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-full ring-1 ring-white/25" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-heading text-[19px] leading-tight tracking-[0.04em] text-white">{s.follow.handle}</span>
+          <span className="mt-0.5 block text-[13px] text-white/60">{s.follow.line}</span>
+        </span>
+        <InstagramGlyph />
       </a>
 
       {/* A full reset: clears the form and the age pass and returns to the age gate. */}
