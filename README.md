@@ -34,8 +34,12 @@ Every push to `main` runs `.github/workflows/pages.yml`, which builds a static d
 (`npm run build:demo`, see `scripts/build-demo.mjs`) and publishes it to GitHub Pages:
 https://the-goosebumps-company.github.io/The-Alfie---Microsite/
 
-The demo has no server: the age check and sign-up run in the browser, and nothing is saved. A "Preview" bar shows and search engines are told not
-to index it. One-off setup: repo Settings → Pages → Source: **GitHub Actions**.
+The GitHub Pages site has no server: the age check runs in the browser and sign-ups go to a
+**Google Sheet** through a small Apps Script (`google-sheets/`, setup steps in
+`google-sheets/README.md`), which checks everything again, refuses duplicate emails and hands
+out the Reserve No. Its web-app URL goes in `sheetsUrl` in `src/config.ts`. Until that's set,
+nothing is saved and a "Preview" bar shows (and search engines are told not to index it).
+One-off setup: repo Settings → Pages → Source: **GitHub Actions**.
 
 `PREVIEW_MODE=1` does the same "nothing saved" trick on a real server host (e.g. Vercel).
 

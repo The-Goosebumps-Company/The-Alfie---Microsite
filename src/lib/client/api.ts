@@ -1,7 +1,9 @@
 "use client";
 
-// What the screens call to check age and register. Normally the server's API routes; in the
-// static demo the same checks run in the browser instead and nothing is saved.
+// What the screens call to check age and register. Normally the server's API routes. On the
+// static GitHub Pages site the checks run in the browser and sign-ups go to the Google Sheet's
+// Apps Script (config.sheetsUrl), which checks everything again before saving. With no sheet
+// connected it's a preview and nothing is saved.
 import { config } from "@/config";
 import { ageOn, isFuture, toIsoDate, type DobParts } from "@/lib/dates";
 import { isStaticDemo } from "@/lib/staticDemo";
@@ -23,8 +25,18 @@ async function post<T>(url: string, body: unknown): Promise<T> {
   return res.json().catch(() => ({ ok: false, error: "server" }));
 }
 
-/** Where the static demo keeps its age pass (sessionStorage), shared with DemoBench. */
+/** Where the static site keeps the age pass (sessionStorage): the guest's date of birth, as
+ *  YYYY-MM-DD, so it can go to the sheet with the sign-up. Shared with DemoBench. */
 export const DEMO_AGE_KEY = "alfie_demo_age";
+
+export function storedDob(): string | null {
+  try {
+    const v = sessionStorage.getItem(DEMO_AGE_KEY);
+    return v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Starts the whole flow again from the age gate: forgets the age pass and reloads the page. */
 export async function backToKickOff() {
@@ -40,7 +52,11 @@ export async function checkAge(dob: DobParts): Promise<AgeResult> {
   if (!isStaticDemo) return post("/api/age", dob);
   const iso = toIsoDate(dob);
   if (!iso || isFuture(iso) || ageOn(iso) > 120) return { ok: false, error: "invalid" };
-  return ageOn(iso) < config.minimumAge ? { ok: false, underage: true } : { ok: true };
+  if (ageOn(iso) < config.minimumAge) return { ok: false, underage: true };
+  try {
+    sessionStorage.setItem(DEMO_AGE_KEY, iso);
+  } catch {}
+  return { ok: true };
 }
 
 /** A stable made-up reserve number for the demo, so the same email always gets the same number. */
@@ -54,5 +70,24 @@ export async function register(payload: FormInput & { src: string; box: string |
   if (!isStaticDemo) return post("/api/register", payload);
   const { errors, data } = validateForm(payload);
   if (!data) return { ok: false, errors };
-  return { ok: true, existing: false, reserve: { number: formatSquad(demoSquad(data.email)), firstName: data.firstName } };
+  if (!config.sheetsUrl) {
+    return { ok: true, existing: false, reserve: { number: formatSquad(demoSquad(data.email)), firstName: data.firstName } };
+  }
+  const dateOfBirth = storedDob();
+  if (!dateOfBirth) return { ok: false, error: "age" };
+  // text/plain keeps this a "simple" request, which Apps Script accepts from another site.
+  const res = await fetch(config.sheetsUrl, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      ...data,
+      dateOfBirth,
+      privacyAccepted: payload.privacyAccepted === true,
+      consentTextVersion: config.consentTextVersion,
+      src: payload.src,
+      box: payload.box,
+      website: payload.website,
+    }),
+  });
+  return res.json().catch(() => ({ ok: false, error: "server" }));
 }

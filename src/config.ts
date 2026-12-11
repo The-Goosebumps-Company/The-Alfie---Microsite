@@ -5,6 +5,12 @@ export const config = {
   socialHandle: "@the_alfie_sa", // official Instagram (confirmed 2026-12-10)
   socialUrl: "https://www.instagram.com/the_alfie_sa/",
   siteUrl: "https://thealfie.co.za",
+  // The Google Sheet's Apps Script web-app address (see google-sheets/README.md). When set, the
+  // GitHub Pages site saves every sign-up to the sheet; when empty it stays a preview that saves nothing.
+  // NEXT_PUBLIC_SHEETS_URL overrides it for local test builds.
+  sheetsUrl:
+    process.env.NEXT_PUBLIC_SHEETS_URL ||
+    "https://script.google.com/macros/s/AKfycbxUJHE0cZ9G0i9ibxeu85uIICReLc0Nd9WQCk_M5WiF6wsC69mrdRXeKhBe5k9UwxsF/exec",
   privacyUrl: "/privacy", // placeholder page
   termsUrl: "/terms", // placeholder page
   competitionTermsUrl: "/terms#call-ups", // placeholder; needed if The Bench becomes a draw

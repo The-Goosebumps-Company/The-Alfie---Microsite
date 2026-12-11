@@ -1,9 +1,10 @@
 "use client";
 
-// Static demo only: the /bench flow without a server. The age pass lives in sessionStorage,
-// so closing the tab brings the age gate back.
+// Static (GitHub Pages) site only: the /bench flow without a server. The age pass (the date of
+// birth) lives in sessionStorage, so closing the tab brings the age gate back.
 import { useEffect, useState } from "react";
-import { DEMO_AGE_KEY as KEY } from "@/lib/client/api";
+import { storedDob } from "@/lib/client/api";
+import { cleanSource, cleanTag } from "@/lib/source";
 import { AgeGate } from "./AgeGate";
 import { BenchForm } from "./BenchForm";
 
@@ -12,26 +13,18 @@ export function DemoBench() {
   const [passed, setPassed] = useState<boolean | null>(null);
 
   useEffect(() => {
-    try {
-      setPassed(sessionStorage.getItem(KEY) === "ok");
-    } catch {
-      setPassed(false);
-    }
+    setPassed(storedDob() !== null);
   }, []);
 
   if (passed === null) return null; // avoid flashing the age gate before storage is read
   if (!passed) {
     return (
       <AgeGate
-        onPassed={() => {
-          try {
-            sessionStorage.setItem(KEY, "ok");
-          } catch {}
-          setPassed(true);
-        }}
+        onPassed={() => setPassed(true)}
       />
     );
   }
-  const src = new URLSearchParams(window.location.search).get("src") ?? "demo";
-  return <BenchForm src={src} box={null} />;
+  // ?src= and ?box= on the QR link say where the guest came from (e.g. ?src=wrap&box=window-1).
+  const params = new URLSearchParams(window.location.search);
+  return <BenchForm src={cleanSource(params.get("src"))} box={cleanTag(params.get("box"))} />;
 }
